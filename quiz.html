@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Your Match - Quiz | PawsConnect</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .quiz-page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+        }
+        .quiz-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6rem 5% 3rem;
+        }
+        .quiz-card {
+            width: 100%;
+            max-width: 900px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+        .quiz-card-header {
+            padding: 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+        .quiz-card-header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+        .quiz-card-body { padding: 2rem; }
+        .quiz-progress-bar { height: 8px; background: #e5e7eb; border-radius: 999px; overflow: hidden; margin-bottom: 1.5rem; }
+        .quiz-progress-fill { height: 100%; width: 0%; background: linear-gradient(135deg, var(--primary), var(--secondary)); transition: width 0.4s ease; }
+        .quiz-step h2 { font-size: 1.5rem; margin-bottom: 1rem; color: var(--dark); }
+        .quiz-options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .quiz-option-card { padding: 1rem; border: 2px solid #e5e7eb; border-radius: 12px; background: #fff; display: flex; gap: 0.75rem; align-items: center; cursor: pointer; transition: all 0.25s; }
+        .quiz-option-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+        .quiz-actions { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1.5rem; }
+        .quiz-actions .btn { flex: 1; padding: 0.85rem 1rem; border-radius: 10px; font-weight: 600; cursor: pointer; border: none; }
+        .btn-back { background: var(--light); color: var(--primary); border: 2px solid var(--primary); }
+        .btn-next { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; }
+        .results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+        .result-card { background: #fff; border-radius: 16px; box-shadow: 0 12px 24px rgba(0,0,0,0.1); overflow: hidden; transition: transform 0.25s, box-shadow 0.25s; }
+        .result-card:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(0,0,0,0.12); }
+        .result-card img { width: 100%; height: 200px; object-fit: cover; }
+        .result-body { padding: 1rem 1.25rem 1.25rem; display: flex; flex-direction: column; gap: 0.75rem; }
+        .result-title { display:flex; justify-content: space-between; align-items:center; }
+        .result-title h4 { margin: 0; font-size: 1.1rem; color: var(--dark); }
+        .result-sub { color: #64748b; font-size: 0.9rem; }
+        .result-badges { display:flex; gap:0.5rem; flex-wrap: wrap; }
+        .result-actions { display:flex; gap:0.5rem; }
+        .result-actions .btn { flex:1; padding: 0.65rem 0.9rem; border-radius: 10px; font-weight: 600; cursor: pointer; border: none; }
+        .result-actions .btn-primary { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; }
+        .result-actions .btn-outline { background:#fff; color: var(--primary); border: 2px solid var(--primary); }
+        @media (max-width: 640px) { .quiz-options-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body class="quiz-page">
+    <nav>
+        <a href="index.html" class="logo">
+            <i class="fas fa-paw"></i>
+            PawsConnect
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="index.html#process">Process</a></li>
+            <li><a href="browse-pets.html">Browse</a></li>
+        </ul>
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <div class="quiz-wrapper">
+        <div class="quiz-card">
+            <div class="quiz-card-header">
+                <h1>Find Your Perfect Match</h1>
+                <p>Answer 4 quick questions to discover great matches</p>
+            </div>
+            <div class="quiz-card-body">
+                <div class="quiz-progress-bar">
+                    <div class="quiz-progress-fill" id="quizProgressFill"></div>
+                </div>
+
+                <div id="quizStep"></div>
+
+                <div class="quiz-actions">
+                    <button class="btn btn-back" id="btnBack">Back</button>
+                    <button class="btn btn-next" id="btnNext">Next</button>
+                </div>
+
+                <div id="quizResultsPage" style="display:none;">
+                    <h2>Your Perfect Matches!</h2>
+                    <p style="color:#64748b;">Based on your answers, here are some recommended pets:</p>
+                    <div class="results-grid" id="resultsGrid"></div>
+                    <div class="quiz-actions" style="margin-top:1.5rem;">
+                        <button class="btn btn-back" onclick="startOver()">Retake Quiz</button>
+                        <button class="btn btn-next" onclick="window.location.href='browse-pets.html'">Browse All Pets</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        const steps = [
+            {
+                title: 'Lifestyle & Routine',
+                question: 'How would you describe your daily routine and activity level?',
+                options: [
+                    { text: 'Very active — I love outdoor adventures', value: 'lifestyle_very_active', icon: 'fa-person-running' },
+                    { text: 'Moderately active — I enjoy walks and casual playtime', value: 'lifestyle_moderate', icon: 'fa-person-walking' },
+                    { text: 'Mostly indoors — I prefer calm, cozy environments', value: 'lifestyle_low', icon: 'fa-couch' },
+                    { text: 'Busy — I have limited time at home', value: 'lifestyle_busy', icon: 'fa-clock' },
+                ]
+            },
+            {
+                title: 'Living Environment',
+                question: 'What kind of space do you live in?',
+                options: [
+                    { text: 'Large house with yard', value: 'env_yard', icon: 'fa-house-chimney' },
+                    { text: 'Apartment or small flat', value: 'env_apartment', icon: 'fa-building' },
+                    { text: 'Shared living or dorm', value: 'env_shared', icon: 'fa-users' },
+                    { text: 'Rural / open space', value: 'env_rural', icon: 'fa-tractor' },
+                ]
+            },
+            {
+                title: 'Personality Match',
+                question: 'Which trait best describes your ideal pet’s personality?',
+                options: [
+                    { text: 'Playful and energetic', value: 'pers_playful', icon: 'fa-face-grin-beam' },
+                    { text: 'Calm and affectionate', value: 'pers_calm', icon: 'fa-heart' },
+                    { text: 'Independent and low-maintenance', value: 'pers_independent', icon: 'fa-person' },
+                    { text: 'Loyal and protective', value: 'pers_protective', icon: 'fa-shield-dog' },
+                ]
+            },
+            {
+                title: 'Care Preferences',
+                question: 'How much time are you comfortable spending on daily pet care?',
+                options: [
+                    { text: 'A lot — I love grooming and training', value: 'care_high', icon: 'fa-hand-sparkles' },
+                    { text: 'Moderate — I can handle regular walks and feeding', value: 'care_moderate', icon: 'fa-bowl-food' },
+                    { text: 'Minimal — I prefer a pet that mostly takes care of itself', value: 'care_low', icon: 'fa-bed' },
+                ]
+            },
+        ];
+
+        let stepIndex = 0;
+        const answers = [];
+
+        function renderStep() {
+            const step = steps[stepIndex];
+            const fill = document.getElementById('quizProgressFill');
+            if (fill) fill.style.width = `${(stepIndex / steps.length) * 100}%`;
+
+            document.getElementById('quizResultsPage').style.display = 'none';
+
+            const html = `
+                <div class="quiz-step">
+                    <h2>${step.title}</h2>
+                    <p style="color:#64748b; margin-bottom:1rem;">${step.question}</p>
+                    <div class="quiz-options-grid">
+                        ${step.options.map((opt, i) => `
+                            <div class="quiz-option-card" onclick="selectOption(${i})">
+                                <i class="fas ${opt.icon}" style="font-size:1.5rem; color: var(--primary);"></i>
+                                <span>${opt.text}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            document.getElementById('quizStep').innerHTML = html;
+            document.getElementById('btnBack').style.visibility = stepIndex === 0 ? 'hidden' : 'visible';
+            document.getElementById('btnNext').textContent = stepIndex === steps.length - 1 ? 'See Results' : 'Next';
+        }
+
+        function selectOption(optionIndex) {
+            answers[stepIndex] = steps[stepIndex].options[optionIndex].value;
+            // Visual feedback: highlight selected option
+            document.querySelectorAll('.quiz-option-card').forEach((el, idx) => {
+                el.style.borderColor = idx === optionIndex ? 'var(--primary)' : '#e5e7eb';
+                el.style.background = idx === optionIndex ? '#eef2ff' : '#fff';
+            });
+        }
+
+        document.getElementById('btnNext').addEventListener('click', () => {
+            if (!answers[stepIndex]) { alert('Please select an option to continue.'); return; }
+            if (stepIndex < steps.length - 1) {
+                stepIndex++;
+                renderStep();
+            } else {
+                showResults();
+            }
+        });
+
+        document.getElementById('btnBack').addEventListener('click', () => {
+            if (stepIndex > 0) {
+                stepIndex--;
+                renderStep();
+            }
+        });
+
+        function startOver() {
+            stepIndex = 0;
+            answers.length = 0;
+            renderStep();
+        }
+
+        function showResults() {
+            // Reuse scoring from script.js
+            const selected = new Set(answers);
+            function scorePet(pet) {
+                let score = 0;
+                if (selected.has('lifestyle_very_active') && pet.activity === 'high') score += 2;
+                if (selected.has('lifestyle_moderate') && pet.activity === 'moderate') score += 2;
+                if (selected.has('lifestyle_low') && pet.activity === 'low') score += 2;
+                if (selected.has('lifestyle_busy') && (pet.type === 'cat' || pet.type === 'other')) score += 1;
+
+                if (selected.has('env_yard') && (pet.size === 'large' || pet.size === 'medium')) score += 2;
+                if (selected.has('env_apartment') && (pet.size === 'small' || pet.type === 'cat')) score += 2;
+                if (selected.has('env_shared') && (pet.type === 'cat' || pet.size === 'small')) score += 2;
+                if (selected.has('env_rural') && pet.activity !== 'low') score += 1;
+
+                if (selected.has('pers_playful') && (pet.activity === 'high' || pet.activity === 'moderate')) score += 2;
+                if (selected.has('pers_calm') && pet.activity === 'low') score += 2;
+                if (selected.has('pers_independent') && pet.type === 'cat') score += 2;
+                if (selected.has('pers_protective') && pet.type === 'dog' && pet.size !== 'small') score += 2;
+
+                if (selected.has('care_high') && pet.activity !== 'low') score += 1;
+                if (selected.has('care_moderate') && pet.activity !== 'high') score += 1;
+                if (selected.has('care_low') && (pet.type === 'cat' || pet.activity === 'low')) score += 1;
+                return score;
+            }
+
+            let scored = pets.map(p => ({ pet: p, score: scorePet(p) }));
+            scored.sort((a,b) => b.score - a.score);
+            let suggested = scored.filter(s => s.score > 0).slice(0,6).map(s => s.pet);
+            if (suggested.length === 0) suggested = pets.slice(0,6);
+
+            document.getElementById('quizStep').innerHTML = '';
+            document.querySelector('.quiz-actions').style.display = 'none';
+            document.getElementById('quizResultsPage').style.display = 'block';
+
+            document.getElementById('quizProgressFill').style.width = '100%';
+
+            document.getElementById('resultsGrid').innerHTML = suggested.map(pet => `
+                <div class="result-card">
+                    <img src="${pet.image}" alt="${pet.name}">
+                    <div class="result-body">
+                        <div class="result-title">
+                            <h4>${pet.name}</h4>
+                            <span class="badge size">${pet.size}</span>
+                        </div>
+                        <div class="result-sub">${pet.breed}</div>
+                        <div class="result-badges">
+                            <span class="badge age">${pet.ageText}</span>
+                            <span class="badge gender">${pet.gender}</span>
+                        </div>
+                        <div class="result-actions">
+                            <button class="btn result-btn btn-primary" onclick="window.location.href='adoption-form.html?pet=${encodeURIComponent(JSON.stringify(pet))}'">Adopt Me</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Kick off
+        renderStep();
+    </script>
+</body>
+</html>

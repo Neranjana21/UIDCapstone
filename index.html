@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PawsConnect - Find Your Perfect Pet Companion</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Load Poppins font from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">
+            <i class="fas fa-paw"></i>
+            PawsConnect
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#process">Process</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#contact">About</a></li>
+            <li class="favorites-badge" onclick="goToFavorites()" style="cursor: pointer;">
+                <i class="fas fa-heart"></i>
+                <span class="favorites-count">0</span>
+            </li>
+            <li><button class="cta-btn" onclick="window.location.href='browse-pets.html'">Adopt Now</button></li>
+            <li><button class="cta-btn secondary" onclick="window.location.href='login.html'">Login</button></li>
+        </ul>
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-title">
+            <h1>Find Your <span class="gradient-text">Perfect</span> Furry Companion</h1>
+        </div>
+        
+        <div class="hero-gallery">
+            <div class="gallery-track">
+                <!-- Image set for gallery -->
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1543852786-1cf6624b9987?w=300&h=300&fit=crop" alt="Dog"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1513245543132-31f507417b26?w=300&h=300&fit=crop" alt="Cat"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1505628346881-b72b27e84530?w=300&h=300&fit=crop" alt="Rabbit"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1518791841217-8f162f1e1131?w=300&h=300&fit=crop" alt="Dog"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1568572933382-74d440642117?w=300&h=300&fit=crop" alt="Cat"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1574158622682-e40e69881006?w=300&h=300&fit=crop" alt="Kitten"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1611003228941-98852ba62227?w=300&h=300&fit=crop" alt="Dog"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?w=300&h=300&fit=crop" alt="Cat"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?w=300&h=300&fit=crop" alt="Puppy"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1529778873920-4da4926a72c2?w=300&h=300&fit=crop" alt="Cat"></div>
+            </div>
+        </div>
+        
+        <div class="hero-content">
+            <div class="hero-text">
+                <p>Connect with loving pets waiting for their forever home. Start your adoption journey today!</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="window.location.href='browse-pets.html'">Browse Pets</button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <h3>2,500+</h3>
+                        <p>Happy Families</p>
+                    </div>
+                    <div class="stat">
+                        <h3>3,200+</h3>
+                        <p>Pets Adopted</p>
+                    </div>
+                    <div class="stat">
+                        <h3>24/7</h3>
+                        <p>Support</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Adoption Procedure Section -->
+    <section class="adoption-section" id="process">
+        <div class="adoption-container">
+            <div class="section-header">
+                <h2>Simple Adoption Process</h2>
+                <p>Follow these easy steps to bring your new family member home</p>
+            </div>
+            <div class="adoption-steps">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <div class="step-icon"><i class="fas fa-search"></i></div>
+                    <h3>Browse & Search</h3>
+                    <p>Find your perfect match using our advanced search and filters</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <div class="step-icon"><i class="fas fa-heart"></i></div>
+                    <h3>Meet & Greet</h3>
+                    <p>Schedule a virtual or in-person meeting with your chosen pet</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <div class="step-icon"><i class="fas fa-file-alt"></i></div>
+                    <h3>Application</h3>
+                    <p>Fill out our simple adoption application form</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <div class="step-icon"><i class="fas fa-home"></i></div>
+                    <h3>Welcome Home</h3>
+                    <p>Complete the adoption and welcome your new family member</p>
+                </div>
+            </div>
+            <div class="adoption-cta">
+                <button class="btn-primary" onclick="window.location.href='browse-pets.html'">Start Your Journey</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pet Quiz Section -->
+    <section class="quiz-section">
+        <div class="quiz-container">
+            <div class="section-header">
+                <h2>Find Your Perfect Match</h2>
+                <p>Take our quick quiz to discover which pet is right for you</p>
+            </div>
+            <div class="quiz-content">
+                <div class="quiz-features">
+                    <div class="quiz-feature">
+                        <i class="fas fa-question-circle"></i>
+                        <h3>4 Simple Questions</h3>
+                        <p>Quick and easy to complete</p>
+                    </div>
+                    <div class="quiz-feature">
+                        <i class="fas fa-heart"></i>
+                        <h3>Personalized Results</h3>
+                        <p>Get matched with perfect pets</p>
+                    </div>
+                    <div class="quiz-feature">
+                        <i class="fas fa-clock"></i>
+                        <h3>Takes 2 Minutes</h3>
+                        <p>Fast and convenient</p>
+                    </div>
+                </div>
+                
+                <!-- Button moved OUTSIDE the quiz-features grid -->
+                <div class="quiz-cta-container">
+                    <button class="btn-primary" onclick="window.location.href='quiz.html'">Take the Quiz</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section (FIXED: Quiz replaced by Shelter Location) -->
+    <section class="features-section" id="features">
+        <div class="features-container">
+            <div class="section-header">
+                <h2>Why Choose PawsConnect?</h2>
+                <p>Everything you need for a smooth adoption journey</p>
+            </div>
+            <div class="features-grid">
+                
+                <!-- FEATURE 1 (NEW: Shelter Locations, link to sl.html) -->
+                <div class="feature-card" onclick="window.location.href='sl.html'">
+                    <div class="feature-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <h3>Shelter Locations</h3>
+                    <p>Find and navigate to local shelters and adoption centers easily on our map.</p>
+                    <button class="btn-view" onclick="event.stopPropagation(); window.location.href='sl.html'">View Map</button>
+                </div>
+                
+                <!-- FEATURE 2 (Sponsor a Pet) -->
+                <div class="feature-card" onclick="window.location.href='shelter-locations.html'">
+                    <div class="feature-icon"><i class="fas fa-donate"></i></div>
+                    <h3>Sponsor a Pet</h3>
+                    <p>Make a difference by sponsoring food, shelter, or medical care.</p>
+                    <button class="btn-view" onclick="event.stopPropagation(); window.location.href='shelter-locations.html'">Sponsor Now</button>
+                </div>
+
+                <!-- FEATURE 3 (Success Stories) -->
+                <div class="feature-card" onclick="window.location.href='success-stories.html'">
+                    <div class="feature-icon"><i class="fas fa-heart"></i></div>
+                    <h3>Success Stories</h3>
+                    <p>Read inspiring stories from families who found their companion here.</p>
+                    <button class="btn-view" onclick="event.stopPropagation(); window.location.href='success-stories.html'">Read Stories</button>
+                </div>
+                
+                <!-- FEATURE 4 (Virtual Meet & Greet) -->
+                <div class="feature-card" onclick="window.location.href='virtual-meet.html'">
+                    <div class="feature-icon"><i class="fas fa-video"></i></div>
+                    <h3>Virtual Meet & Greet</h3>
+                    <p>Schedule video calls with pets before meeting them in person.</p>
+                    <button class="btn-view" onclick="event.stopPropagation(); window.location.href='virtual-meet.html'">Schedule Call</button>
+                </div>
+
+                <!-- FEATURE 5 (Pet Care Tips) -->
+                <div class="feature-card" onclick="window.location.href='pet-care-tips.html'">
+                    <div class="feature-icon"><i class="fas fa-book"></i></div>
+                    <h3>Pet Care Tips</h3>
+                    <p>Access guides on pet care, training, and health.</p>
+                    <button class="btn-view" onclick="event.stopPropagation(); window.location.href='pet-care-tips.html'">View Guides</button>
+                </div>
+
+                <!-- FEATURE 6 (24/7 Support Chat) -->
+                <div class="feature-card" onclick="window.location.href='support-chat.html'">
+                    <div class="feature-icon"><i class="fas fa-comments"></i></div>
+                    <h3>24/7 Support Chat</h3>
+                    <p>Our team is always available to help you through adoption.</p>
+                    <button class="btn-view" onclick="event.stopPropagation(); window.location.href='support-chat.html'">Start Chat</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo" style="-webkit-text-fill-color: white;">
+                        <i class="fas fa-paw"></i> PawsConnect
+                    </div>
+                    <p style="margin-top: 1rem; color: rgba(255,255,255,0.8);">
+                        Connecting loving pets with caring families since 2020. Your journey to finding the perfect companion starts here.
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="browse-pets.html">Browse Pets</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#">Success Stories</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section" id="support">
+                    <h3>Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Adoption Guide</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Pet Care Tips</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Report Issue</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section" id="contact">
+                    <h3>About Us</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-phone"></i> (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> info@pawsconnect.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Pet Street, Adoption City</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 PawsConnect. All rights reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal (Retained for completeness, though primary use is in browse-pets.html) -->
+    <div class="modal" id="petModal" style="display:none;">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <img id="modalImage" class="modal-image" src="" alt="Pet">
+            <div class="modal-body">
+                <div class="modal-header">
+                    <div>
+                        <h2 id="modalName"></h2>
+                        <p id="modalBreed" style="color: #64748b;"></p>
+                    </div>
+                    <button class="favorite-btn" id="modalFavorite">
+                        <i class="far fa-heart"></i>
+                    </button>
+                </div>
+                <div class="pet-badges" id="modalBadges"></div>
+                <p id="modalDescription" style="line-height: 1.6; margin: 1.5rem 0;"></p>
+                <div class="pet-features" id="modalFeatures"></div>
+                <button class="cta-btn" style="width: 100%; padding: 1rem; font-size: 1.1rem;" onclick="startAdoption()">
+                    Start Adoption Process
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts for Index Page -->
+    <script>
+        // 1. Function to read favorites count from localStorage
+        function updateFavoritesCount() {
+            // Read 'favorites' directly from localStorage
+            const favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+            
+            const countElement = document.querySelector('.favorites-count');
+            if (countElement) {
+                countElement.textContent = favorites.length;
+            }
+        }
+
+        // 2. Toggle navigation menu for mobile
+        function toggleMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.classList.toggle('active');
+        }
+
+        // 3. Close modal
+        function closeModal() {
+            document.getElementById('petModal').classList.remove('active');
+        }
+
+        // 4. Redirect to favorites page
+        function goToFavorites() {
+            window.location.href = 'favorites.html';
+        }
+
+        // 5. Start adoption process (Placeholder)
+        function startAdoption() {
+            console.log('Starting adoption application...');
+            closeModal();
+        }
+
+        // 6. Execute updateFavoritesCount when the DOM is fully loaded
+        document.addEventListener('DOMContentLoaded', updateFavoritesCount);
+    </script>
+</body>
+</html>

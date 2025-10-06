@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Care Tips - PawsConnect</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --secondary: #ec4899;
+            --dark: #1e293b;
+            --light: #f1f5f9;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--dark);
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .back-btn {
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .hero {
+            padding: 120px 5% 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .content-section {
+            padding: 5rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .category-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .category-card.dogs .category-icon { color: #f59e0b; }
+        .category-card.cats .category-icon { color: #ec4899; }
+        .category-card.health .category-icon { color: #10b981; }
+        .category-card.nutrition .category-icon { color: #6366f1; }
+        .category-card.training .category-icon { color: #8b5cf6; }
+        .category-card.grooming .category-icon { color: #06b6d4; }
+
+        .tips-section {
+            margin-top: 3rem;
+        }
+
+        .tip-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .tip-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .tip-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .tip-card h3 {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .tip-content {
+            line-height: 1.8;
+            color: #64748b;
+        }
+
+        .tip-content ul {
+            margin: 1rem 0;
+            padding-left: 2rem;
+        }
+
+        .tip-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .categories {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">
+            <i class="fas fa-paw"></i>
+            PawsConnect
+        </a>
+        <a href="index.html" class="back-btn">
+            <i class="fas fa-arrow-left"></i> Back to Home
+        </a>
+    </nav>
+
+    <section class="hero">
+        <h1>Pet Care Tips & Guides</h1>
+        <p>Everything you need to know about caring for your furry friend</p>
+    </section>
+
+    <section class="content-section">
+        <h2 style="font-size: 2rem; text-align: center; margin-bottom: 2rem;">Essential Pet Care Tips</h2>
+
+        <div class="tips-section">
+
+            <div class="tip-card">
+                <div class="tip-header">
+                    <div class="tip-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3>Preparing Your Home for a New Pet</h3>
+                </div>
+                <div class="tip-content">
+                    <p>Before bringing your new companion home, make sure your space is safe and welcoming:</p>
+                    <ul>
+                        <li><strong>Pet-proof your space:</strong> Remove toxic plants, secure loose wires, and store chemicals safely</li>
+                        <li><strong>Set up a comfortable area:</strong> Designate a quiet space with a bed, food bowls, and toys</li>
+                        <li><strong>Stock up on supplies:</strong> Food, water bowls, collar, leash, ID tags, and grooming tools</li>
+                        <li><strong>Find a veterinarian:</strong> Schedule a check-up within the first week of adoption</li>
+                        <li><strong>Establish routines:</strong> Create consistent feeding times and bathroom schedules</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="tip-card">
+                <div class="tip-header">
+                    <div class="tip-icon">
+                        <i class="fas fa-drumstick-bite"></i>
+                    </div>
+                    <h3>Nutrition Basics: Feeding Your Pet Right</h3>
+                </div>
+                <div class="tip-content">
+                    <p>Proper nutrition is essential for your pet's health and longevity:</p>
+                    <ul>
+                        <li><strong>Choose quality food:</strong> Look for high-protein, age-appropriate pet food with whole ingredients</li>
+                        <li><strong>Portion control:</strong> Follow feeding guidelines based on weight and activity level</li>
+                        <li><strong>Fresh water:</strong> Always provide clean, fresh water and change it daily</li>
+                        <li><strong>Avoid human foods:</strong> Many human foods are toxic to pets (chocolate, grapes, onions, garlic)</li>
+                        <li><strong>Treats in moderation:</strong> Limit treats to 10% of daily caloric intake</li>
+                        <li><strong>Consult your vet:</strong> Discuss dietary needs specific to your pet's breed and health</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="tip-card">
+                <div class="tip-header">
+                    <div class="tip-icon">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <h3>Exercise and Mental Stimulation</h3>
+                </div>
+                <div class="tip-content">
+                    <p>Keep your pet physically and mentally active for their wellbeing:</p>
+                    <ul>
+                        <li><strong>Daily walks:</strong> Dogs need at least 30 minutes to 2 hours of exercise depending on breed</li>
+                        <li><strong>Playtime:</strong> Interactive play strengthens your bond and provides exercise</li>
+                        <li><strong>Puzzle toys:</strong> Keep cats and dogs mentally stimulated with food puzzles and interactive toys</li>
+                        <li><strong>Socialization:</strong> Regular interaction with other pets and people promotes good behavior</li>
+                        <li><strong>Variety:</strong> Change up routines to keep your pet engaged and interested</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="tip-card">
+                <div class="tip-header">
+                    <div class="tip-icon">
+                        <i class="fas fa-stethoscope"></i>
+                    </div>
+                    <h3>Health Care & Veterinary Visits</h3>
+                </div>
+                <div class="tip-content">
+                    <p>Regular veterinary care ensures your pet stays healthy and happy:</p>
+                    <ul>
+                        <li><strong>Annual check-ups:</strong> Schedule yearly wellness exams for preventive care</li>
+                        <li><strong>Vaccinations:</strong> Keep vaccinations up to date as recommended by your vet</li>
+                        <li><strong>Parasite prevention:</strong> Use flea, tick, and heartworm prevention year-round</li>
+                        <li><strong>Dental care:</strong> Regular dental cleanings prevent serious health issues</li>
+                        <li><strong>Emergency preparedness:</strong> Know the signs of illness and have emergency contacts ready</li>
+                        <li><strong>Pet insurance:</strong> Consider insurance to help with unexpected medical costs</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="tip-card">
+                <div class="tip-header">
+                    <div class="tip-icon">
+                        <i class="fas fa-book-reader"></i>
+                    </div>
+                    <h3>Training and Behavior Tips</h3>
+                </div>
+                <div class="tip-content">
+                    <p>Positive reinforcement training creates a well-behaved, confident pet:</p>
+                    <ul>
+                        <li><strong>Start early:</strong> Begin training as soon as you bring your pet home</li>
+                        <li><strong>Use positive reinforcement:</strong> Reward good behavior with treats, praise, and affection</li>
+                        <li><strong>Be consistent:</strong> Use the same commands and rules across all family members</li>
+                        <li><strong>Basic commands:</strong> Teach sit, stay, come, and leave it for safety and control</li>
+                        <li><strong>Crate training:</strong> Helps with housebreaking and provides a safe space</li>
+                        <li><strong>Patience is key:</strong> Training takes time; stay calm and persistent</li>
+                        <li><strong>Socialize:</strong> Expose your pet to different environments, people, and animals</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="tip-card">
+                <div class="tip-header">
+                    <div class="tip-icon">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <h3>Grooming Essentials</h3>
+                </div>
+                <div class="tip-content">
+                    <p>Regular grooming keeps your pet comfortable and healthy:</p>
+                    <ul>
+                        <li><strong>Brushing:</strong> Brush dogs daily to weekly depending on coat type; cats 2-3 times per week</li>
+                        <li><strong>Bathing:</strong> Bathe dogs every 4-6 weeks or as needed; cats typically self-groom</li>
+                        <li><strong>Nail trimming:</strong> Trim nails every 3-4 weeks to prevent discomfort and injury</li>
+                        <li><strong>Ear cleaning:</strong> Check and clean ears weekly to prevent infections</li>
+                        <li><strong>Dental hygiene:</strong> Brush teeth 2-3 times per week with pet-safe toothpaste</li>
+                        <li><strong>Professional grooming:</strong> Consider professional services for breeds with special needs</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+</section>

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Favorites - PawsConnect</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Assuming style.css contains all necessary card and modal styling -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Specific styles for the Favorites Page */
+        .favorites-section {
+            padding: 8rem 5% 4rem; 
+            min-height: 100vh;
+        }
+
+        .favorites-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .favorites-header h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 5rem 0;
+            color: var(--gray);
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            color: var(--light-gray);
+            margin-bottom: 1rem;
+        }
+
+        .empty-state h3 {
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+        
+        .empty-state .btn-primary {
+            margin-top: 1.5rem;
+        }
+        
+        /* Ensure pet-gallery-grid styles from style.css apply here */
+        .pet-gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem; 
+            justify-items: center;
+        }
+
+        /* Basic Card Styles (In case style.css doesn't fully load card styles) */
+        /* Note: Rely heavily on imported style.css for proper appearance */
+        .pet-card {
+            width: 100%;
+            /* ... rest of the card styles should be in style.css */
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation (Must be included for favorites count) -->
+    <nav>
+        <a href="index.html" class="logo">
+            <i class="fas fa-paw"></i>
+            PawsConnect
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="browse-pets.html">Pets</a></li>
+            <li><a href="index.html#features">Features</a></li>
+            <li><a href="index.html#contact">About</a></li>
+            <li class="favorites-badge active" onclick="goToFavorites()">
+                <i class="fas fa-heart"></i>
+                <span class="favorites-count">0</span>
+            </li>
+            <li><button class="cta-btn" onclick="window.location.href='browse-pets.html'">Adopt Now</button></li>
+        </ul>
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+    
+    <section class="favorites-section">
+        <div class="favorites-header">
+            <h2>My Favorite Pets</h2>
+            <p>The companions you've marked for future adoption.</p>
+        </div>
+
+        <!-- Favorites List Container -->
+        <div class="gallery-container">
+            <div class="pet-gallery-grid" id="favoritePetsGallery">
+                <!-- Favorite pet cards will be rendered here -->
+            </div>
+            
+            <!-- Empty State -->
+            <div id="emptyState" class="empty-state" style="display:none;">
+                <i class="fas fa-heart-broken"></i>
+                <h3>No Favorites Yet</h3>
+                <p>Start browsing pets and add them to your favorites!</p>
+                <button class="btn-primary" onclick="window.location.href='browse-pets.html'">Browse Pets</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Placeholder for consistency) -->
+    <footer>
+        <div class="footer-bottom" style="padding: 1rem; text-align: center; color: var(--gray);">
+            <p>&copy; 2025 PawsConnect. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <!-- Pet Detail Modal (Copied from browse-pets.html) -->
+    <div class="modal" id="petModal" style="display:none;">
+        <!-- Modal content structure goes here (same as browse-pets.html modal) -->
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <img id="modalImage" class="modal-image" src="" alt="Pet">
+            <div class="modal-body">
+                <div class="modal-header">
+                    <div>
+                        <h2 id="modalName"></h2>
+                        <p id="modalBreed" style="color: #64748b;"></p>
+                    </div>
+                    <button class="favorite-btn" id="modalFavorite">
+                        <i class="far fa-heart"></i>
+                    </button>
+                </div>
+                <div class="pet-badges" id="modalBadges"></div>
+                <p id="modalDescription" style="line-height: 1.6; margin: 1.5rem 0;"></p>
+                <div class="pet-features" id="modalFeatures"></div>
+                <button class="cta-btn" style="width: 100%; padding: 1rem; font-size: 1.1rem;" onclick="startAdoption()">
+                    Start Adoption Process
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        // --- DATA AND STATE (Copied from browse-pets.html) ---
+        const pets = [
+            { id: 1, name: "Max", breed: "Golden Retriever", type: "dog", age: "adult", ageText: "3 years", size: "large", gender: "Male", image: "https://images.unsplash.com/photo-1633722715463-d30f4f325e24?w=400&h=300&fit=crop", description: "Max is a friendly and energetic Golden Retriever who loves to play fetch and go on long walks. He's great with kids and other pets!", location: "Happy Paws Shelter, Downtown", features: { vaccinated: true, trained: true, neutered: true, health: true }, activity: "high", living: "house" },
+            { id: 2, name: "Luna", breed: "Siamese Cat", type: "cat", age: "young", ageText: "1 year", size: "small", gender: "Female", image: "https://images.unsplash.com/photo-1513245543132-31f507417b26?w=400&h=300&fit=crop", description: "Luna is a beautiful Siamese cat with striking blue eyes. She's playful, affectionate, and loves to cuddle on the couch.", location: "Whiskers Cat Rescue", features: { vaccinated: true, trained: false, neutered: true, health: true }, activity: "moderate", living: "apartment" },
+            { id: 3, name: "Charlie", breed: "Beagle Mix", type: "dog", age: "adult", ageText: "4 years", size: "medium", gender: "Male", image: "https://images.unsplash.com/photo-1505628346881-b72b27e84530?w=400&h=300&fit=crop", description: "Charlie is a sweet Beagle mix with a gentle temperament. He's perfect for families and loves belly rubs!", location: "Rescue Haven Center", features: { vaccinated: true, trained: true, neutered: true, health: true }, activity: "moderate", living: "house" },
+            { id: 4, name: "Bella", breed: "Persian Cat", type: "cat", age: "adult", ageText: "2 years", size: "small", gender: "Female", image: "https://images.unsplash.com/photo-1518791841217-8f162f1e1131?w=400&h=300&fit=crop", description: "Bella is an elegant Persian cat who enjoys a quiet environment. She's independent but loves attention on her terms.", location: "Feline Friends Sanctuary", features: { vaccinated: true, trained: false, neutered: true, health: true }, activity: "low", living: "apartment" },
+            { id: 5, name: "Rocky", breed: "German Shepherd", type: "dog", age: "adult", ageText: "5 years", size: "large", gender: "Male", image: "https://images.unsplash.com/photo-1568572933382-74d440642117?w=400&h=300&fit=crop", description: "Rocky is a loyal and protective German Shepherd. He's well-trained and would make an excellent family guardian.", location: "K9 Rescue Center", features: { vaccinated: true, trained: true, neutered: true, health: true }, activity: "high", living: "house" },
+            { id: 6, name: "Mittens", breed: "Tabby Cat", type: "cat", age: "young", ageText: "8 months", size: "small", gender: "Female", image: "https://images.unsplash.com/photo-1574158622682-e40e69881006?w=400&h=300&fit=crop", description: "Mittens is a playful tabby kitten full of energy and curiosity. She loves toys and exploring new places!", location: "Cozy Cat Cafe", features: { vaccinated: true, trained: false, neutered: false, health: true }, activity: "high", living: "apartment" },
+            { id: 7, name: "Duke", breed: "Labrador Retriever", type: "dog", age: "senior", ageText: "8 years", size: "large", gender: "Male", image: "https://images.unsplash.com/photo-1611003228941-98852ba62227?w=400&h=300&fit=crop", description: "Duke is a gentle senior dog who loves peaceful walks and afternoon naps. He's perfect for a calm household.", location: "Senior Paws Sanctuary", features: { vaccinated: true, trained: true, neutered: true, health: true }, activity: "low", living: "house" },
+            { id: 8, name: "Whiskers", breed: "Maine Coon", type: "cat", age: "adult", ageText: "3 years", size: "medium", gender: "Male", image: "https://images.unsplash.com/photo-1517849845537-4d257902454a?w=400&h=300&fit=crop", description: "Whiskers is a majestic Maine Coon with a fluffy coat and friendly personality. He gets along well with everyone!", location: "Big Cat Rescue", features: { vaccinated: true, trained: false, neutered: true, health: true }, activity: "moderate", living: "house" },
+            { id: 9, name: "Daisy", breed: "Poodle Mix", type: "dog", age: "young", ageText: "1.5 years", size: "small", gender: "Female", image: "https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?w=400&h=300&fit=crop", description: "Daisy is an adorable poodle mix with hypoallergenic fur. She's smart, playful, and loves learning new tricks!", location: "Small Breeds Haven", features: { vaccinated: true, trained: true, neutered: true, health: true }, activity: "moderate", living: "apartment" },
+            { id: 10, name: "Shadow", breed: "Black Cat", type: "cat", age: "adult", ageText: "4 years", size: "small", gender: "Male", image: "https://images.unsplash.com/photo-1529778873920-4da4926a72c2?w=400&h=300&fit=crop", description: "Shadow is a mysterious black cat with golden eyes. He's quiet, affectionate, and loves windowsill naps.", location: "Black Cat Society", features: { vaccinated: true, trained: false, neutered: true, health: true }, activity: "low", living: "apartment" },
+            { id: 11, name: "Cooper", breed: "Border Collie", type: "dog", age: "adult", ageText: "2 years", size: "medium", gender: "Male", image: "https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=400&h=300&fit=crop", description: "Cooper is an intelligent Border Collie who excels at agility and needs mental stimulation. Perfect for active families!", location: "Working Dog Rescue", features: { vaccinated: true, trained: true, neutered: true, health: true }, activity: "high", living: "house" },
+            { id: 12, name: "Princess", breed: "Ragdoll Cat", type: "cat", age: "young", ageText: "10 months", size: "medium", gender: "Female", image: "https://images.unsplash.com/photo-1543852786-1cf6624b9987?w=400&h=300&fit=crop", description: "Princess is a beautiful Ragdoll with the softest fur. She's gentle, loving, and enjoys being carried around.", location: "Luxury Cat Lounge", features: { vaccinated: true, trained: false, neutered: true, health: true }, activity: "low", living: "apartment" }
+        ];
+
+        let favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+        let currentModalPet = null;
+        // --- END DATA AND STATE ---
+
+        // --- Core Functions (Copied from browse-pets.html) ---
+
+        function updateFavoritesCount() {
+            // FIX: Ensure the element exists before trying to set textContent
+            const countElement = document.querySelector('.favorites-count');
+            if (countElement) {
+                countElement.textContent = favorites.length;
+            }
+
+            if (currentModalPet) {
+                // Logic to update modal heart icon when toggling favorite
+                const isFavorited = favorites.includes(currentModalPet.id);
+                const favoriteBtn = document.getElementById('modalFavorite');
+                favoriteBtn.className = isFavorited ? 'favorite-btn active' : 'favorite-btn';
+                favoriteBtn.innerHTML = `<i class="${isFavorited ? 'fas' : 'far'} fa-heart"></i>`;
+            }
+        }
+
+        function toggleFavorite(petId, event) {
+            if (event) event.stopPropagation();
+            const index = favorites.indexOf(petId);
+            const isFavorited = index > -1;
+            
+            if (isFavorited) {
+                favorites.splice(index, 1);
+            } else {
+                favorites.push(petId);
+            }
+            
+            localStorage.setItem('favorites', JSON.stringify(favorites));
+            updateFavoritesCount(); // Update badge count
+            renderFavoritePets(); // Rerender to update the list
+        }
+
+        function openPetModal(petId) {
+            const pet = pets.find(p => p.id === petId);
+            if (!pet) return;
+            currentModalPet = pet;
+
+            const modal = document.getElementById('petModal');
+            document.getElementById('modalImage').src = pet.image;
+            document.getElementById('modalImage').alt = pet.name;
+            document.getElementById('modalName').textContent = pet.name;
+            document.getElementById('modalBreed').textContent = pet.breed;
+            document.getElementById('modalDescription').textContent = pet.description;
+            
+            // Badges
+            document.getElementById('modalBadges').innerHTML = `
+                <span class="badge badge-age">${pet.ageText}</span>
+                <span class="badge badge-size">${pet.size}</span>
+                <span class="badge badge-gender">${pet.gender}</span>
+            `;
+
+            // Features
+            document.getElementById('modalFeatures').innerHTML = `
+                <div class="feature-item">
+                    <i class="fas ${pet.features.vaccinated ? 'fa-check-circle' : 'fa-times-circle'}"></i>
+                    <span>Fully Vaccinated</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas ${pet.features.trained ? 'fa-check-circle' : 'fa-times-circle'}"></i>
+                    <span>House Trained</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas ${pet.features.neutered ? 'fa-check-circle' : 'fa-times-circle'}"></i>
+                    <span>Spayed/Neutered</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas ${pet.features.health ? 'fa-check-circle' : 'fa-times-circle'}"></i>
+                    <span>Health Checked</span>
+                </div>
+            `;
+
+            // Favorite button state setup in modal
+            const isFavorited = favorites.includes(petId);
+            const favoriteBtn = document.getElementById('modalFavorite');
+            
+            favoriteBtn.className = isFavorited ? 'favorite-btn active' : 'favorite-btn';
+            favoriteBtn.innerHTML = `<i class="${isFavorited ? 'fas' : 'far'} fa-heart"></i>`;
+            
+            // Set the onclick handler to toggle favorite and re-render the modal button
+            favoriteBtn.onclick = (e) => {
+                toggleFavorite(petId, e);
+                const newState = favorites.includes(petId);
+                favoriteBtn.className = newState ? 'favorite-btn active' : 'favorite-btn';
+                favoriteBtn.innerHTML = `<i class="${newState ? 'fas' : 'far'} fa-heart"></i>`;
+            };
+
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('petModal').classList.remove('active');
+            currentModalPet = null;
+        }
+
+        function goToFavorites() {
+            window.location.href = 'favorites.html';
+        }
+        
+        function startAdoption() {
+            if (currentModalPet) {
+                window.location.href = `adoption-form.html?petId=${currentModalPet.id}`;
+            }
+            closeModal();
+        }
+
+        function startAdoptionFor(petId) {
+            const pet = pets.find(p => p.id === petId);
+            if (pet) {
+                window.location.href = `adoption-form.html?petId=${pet.id}`;
+            }
+        }
+        
+        // --- NEW RENDERING LOGIC for Favorites Page ---
+        function renderFavoritePets() {
+            const gallery = document.getElementById('favoritePetsGallery');
+            const emptyState = document.getElementById('emptyState');
+            
+            // 1. Get the pet data for all favorited IDs
+            const favoritePets = pets.filter(pet => favorites.includes(pet.id));
+
+            if (favoritePets.length === 0) {
+                gallery.innerHTML = '';
+                emptyState.style.display = 'block';
+            } else {
+                emptyState.style.display = 'none';
+                
+                gallery.innerHTML = favoritePets.map((pet, index) => {
+                    const isFavorited = true; // Always true on this page
+                    
+                    return `
+                        <div class="pet-card" style="animation-delay: ${index * 0.05}s">
+                            <div class="pet-card-header">
+                                <img src="${pet.image}" alt="${pet.name}" class="pet-image" loading="lazy">
+                                <button class="favorite-btn active" onclick="toggleFavorite(${pet.id}, event)">
+                                    <i class="fas fa-heart"></i>
+                                </button>
+                            </div>
+                            <div class="pet-info" onclick="openPetModal(${pet.id})">
+                                <div>
+                                    <h3 class="pet-name">${pet.name}</h3>
+                                    <p class="pet-breed">${pet.breed}</p>
+                                </div>
+                                <div class="pet-badges">
+                                    <span class="badge badge-age">${pet.ageText}</span>
+                                    <span class="badge badge-size">${pet.size}</span>
+                                    <span class="badge badge-gender">${pet.gender}</span>
+                                </div>
+                                <p class="pet-description">${pet.description.substring(0, 100)}...</p>
+                                <div class="pet-actions">
+                                    <button class="btn-view">View Details</button>
+                                    <button class="btn-adopt" onclick="event.stopPropagation(); startAdoptionFor(${pet.id})">Adopt Me</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        // --- Initialization ---
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateFavoritesCount();
+            // Start rendering the favorites list when the page loads
+            renderFavoritePets(); 
+        });
+
+        // Close modals on outside click
+        document.getElementById('petModal').addEventListener('click', (e) => {
+            if (e.target.id === 'petModal') closeModal();
+        });
+
+    </script>
+</body>
+</html>

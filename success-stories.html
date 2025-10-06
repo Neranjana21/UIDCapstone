@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Success Stories - PawsConnect</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --secondary: #ec4899;
+            --dark: #1e293b;
+            --light: #f1f5f9;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--dark);
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .back-btn {
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .hero {
+            padding: 120px 5% 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .content-section {
+            padding: 5rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stories-grid {
+            display: grid;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .story-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .story-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .story-content {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .story-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .story-content .pet-name {
+            font-size: 1.2rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .story-content p {
+            line-height: 1.8;
+            color: #64748b;
+            margin-bottom: 1.5rem;
+        }
+
+        .story-meta {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.9rem;
+            color: #94a3b8;
+        }
+
+        @media (max-width: 768px) {
+            .story-card {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">
+            <i class="fas fa-paw"></i>
+            PawsConnect
+        </a>
+        <a href="index.html" class="back-btn">
+            <i class="fas fa-arrow-left"></i> Back to Home
+        </a>
+    </nav>
+
+    <section class="hero">
+        <h1>Success Stories</h1>
+        <p>Heartwarming tales of pets finding their forever homes</p>
+    </section>
+
+    <section class="content-section">
+        <div class="stories-grid">
+            <div class="story-card">
+                <img src="https://images.unsplash.com/photo-1633722715463-d30f4f325e24?w=500&h=400&fit=crop" alt="Max" class="story-image">
+                <div class="story-content">
+                    <h3>The Johnson Family</h3>
+                    <div class="pet-name"><i class="fas fa-paw"></i> Max - Golden Retriever</div>
+                    <p>"We were looking for an active dog to join our family, and Max was the perfect match! He's amazing with our kids and loves our daily runs in the park. The virtual meet helped us know he was the one before even visiting. Thank you PawsConnect for bringing so much joy into our lives!"</p>
+                    <div class="story-meta">
+                        <span><i class="fas fa-calendar"></i> Adopted: March 2024</span>
+                        <span><i class="fas fa-map-marker-alt"></i> San Francisco, CA</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="story-card">
+                <div class="story-content">
+                    <h3>Sarah Martinez</h3>
+                    <div class="pet-name"><i class="fas fa-paw"></i> Luna - Siamese Cat</div>
+                    <p>"As a first-time pet owner living in an apartment, I was nervous about adoption. Luna has been the perfect companion - playful when I'm home and independent when I'm at work. The pet matching quiz really helped me find a cat that fits my lifestyle. I couldn't be happier!"</p>
+                    <div class="story-meta">
+                        <span><i class="fas fa-calendar"></i> Adopted: January 2024</span>
+                        <span><i class="fas fa-map-marker-alt"></i> Austin, TX</span>
+                    </div>
+                </div>
+                <img src="https://images.unsplash.com/photo-1513245543132-31f507417b26?w=500&h=400&fit=crop" alt="Luna" class="story-image">
+            </div>
+
+            <div class="story-card">
+                <img src="https://images.unsplash.com/photo-1505628346881-b72b27e84530?w=500&h=400&fit=crop" alt="Charlie" class="story-image">
+                <div class="story-content">
+                    <h3>The Anderson Family</h3>
+                    <div class="pet-name"><i class="fas fa-paw"></i> Charlie - Beagle Mix</div>
+                    <p>"Charlie was listed as a senior dog, but he still has so much love to give! He's gentle with our elderly parents and has brought new life to our household. The adoption process was smooth, and the staff helped us understand his needs. He's truly part of our family now!"</p>
+                    <div class="story-meta">
+                        <span><i class="fas fa-calendar"></i> Adopted: December 2023</span>
+                        <span><i class="fas fa-map-marker-alt"></i> Seattle, WA</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="story-card">
+                <div class="story-content">
+                    <h3>Mike and Emily Chen</h3>
+                    <div class="pet-name"><i class="fas fa-paw"></i> Rocky - German Shepherd</div>
+                    <p>"We wanted a loyal, protective dog for our home, and Rocky exceeded our expectations. He's intelligent, well-trained, and has become our family's guardian. The detailed pet profiles and care tips really prepared us for adoption. Best decision we ever made!"</p>
+                    <div class="story-meta">
+                        <span><i class="fas fa-calendar"></i> Adopted: February 2024</span>
+                        <span><i class="fas fa-map-marker-alt"></i> Denver, CO</span>
+                    </div>
+                </div>
+                <img src="https://images.unsplash.com/photo-1568572933382-74d440642117?w=500&h=400&fit=crop" alt="Rocky" class="story-image">
+            </div>
+
+            <div class="story-card">
+                <img src="https://images.unsplash.com/photo-1574158622682-e40e69881006?w=500&h=400&fit=crop" alt="Mittens" class="story-image">
+                <div class="story-content">
+                    <h3>Jessica Williams</h3>
+                    <div class="pet-name"><i class="fas fa-paw"></i> Mittens - Tabby Cat</div>
+                    <p>"Mittens came into my life at the perfect time. She's playful, curious, and fills my apartment with joy. The 24/7 support chat helped me with all my first-time cat owner questions. I can't imagine life without her now. Thank you for this amazing service!"</p>
+                    <div class="story-meta">
+                        <span><i class="fas fa-calendar"></i> Adopted: April 2024</span>
+                        <span><i class="fas fa-map-marker-alt"></i> Boston, MA</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

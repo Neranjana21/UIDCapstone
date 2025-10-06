@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shelter Locations - PawsConnect</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Load Poppins font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Specific Styles for the Map Page */
+        .map-section {
+            padding: 6rem 5% 4rem; /* Adjusted top padding for fixed navbar */
+            min-height: 100vh;
+            background: var(--page-bg-end);
+        }
+
+        .map-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            border: 1px solid var(--light-gray);
+            padding-bottom: 30px; /* Added padding for the list content */
+        }
+
+        .map-intro {
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .map-intro h2 {
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .map-intro p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Static Map Image Styling */
+        .static-map-image {
+            width: 90%;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin: 0 5%;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Branches List Styling */
+        .branches-list {
+            padding: 2rem 5% 0;
+            text-align: center;
+        }
+
+        .branches-list h3 {
+            color: var(--dark);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .branch-item {
+            list-style: none;
+            padding: 0.75rem 0;
+            color: var(--dark-gray);
+            font-size: 1rem;
+            border-bottom: 1px dashed var(--light-gray);
+        }
+
+        .branch-item:last-child {
+            border-bottom: none;
+        }
+
+        .branch-item i {
+            color: var(--secondary);
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation (Copied from index.html) -->
+    <nav>
+        <div class="logo">
+            <i class="fas fa-paw"></i>
+            PawsConnect
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="index.html#process">Process</a></li>
+            <li><a href="index.html#features">Features</a></li>
+            <li><a href="index.html#contact">About</a></li>
+            <li class="favorites-badge" onclick="goToFavorites()" style="cursor: pointer;">
+                <i class="fas fa-heart"></i>
+                <span class="favorites-count">0</span>
+            </li>
+            <li><button class="cta-btn" onclick="window.location.href='browse-pets.html'">Adopt Now</button></li>
+            <li><button class="cta-btn secondary" onclick="window.location.href='login.html'">Login</button></li>
+        </ul>
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+    
+    <!-- Shelter Location Section -->
+    <section class="map-section">
+        <div class="map-container">
+            <div class="map-intro">
+                <h2>Find a Shelter Near You</h2>
+                <p>We work with trusted partners across the country to find forever homes for our pets.</p>
+            </div>
+            
+            <!-- Static Map Image - Updated to requested URL -->
+            <img src="https://i.pinimg.com/1200x/2a/15/c2/2a15c277a165b4a946704acc73a95f47.jpg" 
+                alt="Dog resting on a map of the world with playful paw prints" 
+                class="static-map-image"
+                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1541336987445-d85c8f42f567?q=80&w=1000&auto=format&fit=crop';">
+
+            <!-- Branches List -->
+            <div class="branches-list">
+                <h3>Our Branch Locations</h3>
+                <ul>
+                    <li class="branch-item"><i class="fas fa-map-marker-alt"></i> New York Branch: 456 Park Ave, New York, NY</li>
+                    <li class="branch-item"><i class="fas fa-map-marker-alt"></i> Los Angeles Branch: 123 Main St, Los Angeles, CA</li>
+                    <li class="branch-item"><i class="fas fa-map-marker-alt"></i> Chicago Branch: 789 Lake Shore Dr, Chicago, IL</li>
+                    <li class="branch-item"><i class="fas fa-map-marker-alt"></i> Houston Branch: 101 Commerce St, Houston, TX</li>
+                    <li class="branch-item"><i class="fas fa-map-marker-alt"></i> Seattle Branch: 202 Pike Pl, Seattle, WA</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Copied from index.html) -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo" style="-webkit-text-fill-color: white;">
+                        <i class="fas fa-paw"></i> PawsConnect
+                    </div>
+                    <p style="margin-top: 1rem; color: rgba(255,255,255,0.8);">
+                        Connecting loving pets with caring families since 2020.
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html#home">Home</a></li>
+                        <li><a href="browse-pets.html">Browse Pets</a></li>
+                        <li><a href="index.html#features">Features</a></li>
+                        <li><a href="#">Success Stories</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section" id="support">
+                    <h3>Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Adoption Guide</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Pet Care Tips</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Report Issue</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section" id="contact">
+                    <h3>About Us</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-phone"></i> (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> info@pawsconnect.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Pet Street, Adoption City</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 PawsConnect. All rights reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- Navigation and General Functions ---
+        function toggleMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.classList.toggle('active');
+        }
+
+        function goToFavorites() {
+            window.location.href = 'favorites.html';
+        }
+        
+        // --- Initialization ---
+        function updateFavoritesCount() {
+            // Read 'favorites' directly from localStorage
+            const favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+            
+            const countElement = document.querySelector('.favorites-count');
+            if (countElement) {
+                countElement.textContent = favorites.length;
+            }
+        }
+        document.addEventListener('DOMContentLoaded', updateFavoritesCount);
+    </script>
+</body>
+</html>

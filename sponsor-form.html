@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sponsor a Pet - PawsConnect</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .form-container {
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .form-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .form-header h1 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .form-group textarea {
+            height: 100px;
+            resize: vertical;
+        }
+        
+        .sponsor-type-info {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .back-button-container {
+            padding: 1rem 5%;
+        }
+        
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--light);
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .back-button:hover {
+            background: var(--primary);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="index.html" class="logo">
+            <i class="fas fa-paw"></i>
+            PawsConnect
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#pets">Pets</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#about">About</a></li>
+            <li class="favorites-badge">
+                <i class="fas fa-heart"></i>
+                <span class="favorites-count">0</span>
+            </li>
+            <li><button class="cta-btn" onclick="scrollToPets()">Adopt Now</button></li>
+        </ul>
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Back Button -->
+    <div class="back-button-container">
+        <button class="back-button" onclick="window.location.href='shelter-locations.html'">
+            <i class="fas fa-arrow-left"></i>
+            Back to Sponsorship Options
+        </button>
+    </div>
+
+    <!-- Form Section -->
+    <section class="form-section" style="padding: 2rem 5%; background: var(--light); min-height: 100vh;">
+        <div class="form-container">
+            <div class="form-header">
+                <h1 id="formTitle">Sponsor a Pet</h1>
+                <p id="formDescription">Help make a difference in a pet's life</p>
+            </div>
+            
+            <div class="sponsor-type-info" id="sponsorInfo">
+                <!-- Dynamic content based on sponsorship type -->
+            </div>
+            
+            <form id="sponsorForm">
+                <div class="form-group">
+                    <label for="fullName">Full Name *</label>
+                    <input type="text" id="fullName" name="fullName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="amount">Sponsorship Amount *</label>
+                    <input type="number" id="amount" name="amount" min="200" required>
+                </div>
+                
+                <div class="form-group" id="frequencyGroup" style="display: none;">
+                    <label for="frequency">Payment Frequency</label>
+                    <select id="frequency" name="frequency">
+                        <option value="monthly">Monthly</option>
+                        <option value="quarterly">Quarterly</option>
+                        <option value="yearly">Yearly</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="petPreference">Pet Preference (Optional)</label>
+                    <select id="petPreference" name="petPreference">
+                        <option value="">Any Pet</option>
+                        <option value="dog">Dogs</option>
+                        <option value="cat">Cats</option>
+                        <option value="other">Other Animals</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Message (Optional)</label>
+                    <textarea id="message" name="message" placeholder="Any special requests or messages..."></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-heart"></i>
+                    Submit Sponsorship
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <script>
+        // Get sponsorship type from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const sponsorType = urlParams.get('type') || 'monthly';
+        
+        // Update form based on sponsorship type
+        function updateFormForType(type) {
+            const formTitle = document.getElementById('formTitle');
+            const formDescription = document.getElementById('formDescription');
+            const sponsorInfo = document.getElementById('sponsorInfo');
+            const frequencyGroup = document.getElementById('frequencyGroup');
+            const amountInput = document.getElementById('amount');
+            
+            switch(type) {
+                case 'monthly':
+                    formTitle.textContent = 'Monthly Pet Sponsorship';
+                    formDescription.textContent = 'Support a pet with recurring monthly donations';
+                    sponsorInfo.innerHTML = '<h3>Monthly Sponsorship</h3><p>Help provide ongoing care, food, and medical attention for a pet in need</p>';
+                    frequencyGroup.style.display = 'block';
+                    amountInput.min = '500';
+                    amountInput.placeholder = 'Minimum ₹500';
+                    break;
+                case 'onetime':
+                    formTitle.textContent = 'One-Time Pet Sponsorship';
+                    formDescription.textContent = 'Make a single donation to help a specific pet';
+                    sponsorInfo.innerHTML = '<h3>One-Time Sponsorship</h3><p>Support specific needs like vaccinations, surgery, or grooming</p>';
+                    frequencyGroup.style.display = 'none';
+                    amountInput.min = '200';
+                    amountInput.placeholder = 'Minimum ₹200';
+                    break;
+                case 'medical':
+                    formTitle.textContent = 'Medical Pet Sponsorship';
+                    formDescription.textContent = 'Help pets with special medical needs';
+                    sponsorInfo.innerHTML = '<h3>Medical Sponsorship</h3><p>Support pets recovering from injuries or with chronic illnesses</p>';
+                    frequencyGroup.style.display = 'none';
+                    amountInput.min = '1000';
+                    amountInput.placeholder = 'Minimum ₹1000';
+                    break;
+            }
+        }
+        
+        // Initialize form
+        updateFormForType(sponsorType);
+        
+        // Handle form submission
+        document.getElementById('sponsorForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Show success message
+            alert('Thank you for your sponsorship! We will contact you soon to complete the process.');
+            
+            // Reset form
+            this.reset();
+        });
+    </script>
+</body>
+</html>
+

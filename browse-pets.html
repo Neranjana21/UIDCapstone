@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Pets - PawsConnect</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="index.html" class="logo">
+            <i class="fas fa-paw"></i>
+            PawsConnect
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#pets">Pets</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#about">About</a></li>
+            <li class="favorites-badge" onclick="goToFavorites()" style="cursor: pointer;">
+                <i class="fas fa-heart"></i>
+                <span class="favorites-count">0</span>
+            </li>
+            <li><button class="cta-btn" onclick="scrollToPets()">Adopt Now</button></li>
+        </ul>
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Search & Filter Section -->
+    <section class="search-section" id="pets">
+        <div class="search-container">
+            <div class="search-box">
+                <input type="text" class="search-input" id="searchInput" placeholder="Search by name, breed, or description...">
+            </div>
+            <div class="filters">
+                <div class="filter-group">
+                    <button class="filter-btn active" data-type="all">All</button>
+                    <button class="filter-btn" data-type="dog">Dogs</button>
+                    <button class="filter-btn" data-type="cat">Cats</button>
+                    <button class="filter-btn" data-type="other">Others</button>
+                </div>
+                <div class="filter-group">
+                    <button class="filter-btn active" data-age="all">All Ages</button>
+                    <button class="filter-btn" data-age="young">Puppy/Kitten</button>
+                    <button class="filter-btn" data-age="adult">Adult</button>
+                    <button class="filter-btn" data-age="senior">Senior</button>
+                </div>
+                <div class="filter-group">
+                    <button class="filter-btn active" data-size="all">All Sizes</button>
+                    <button class="filter-btn" data-size="small">Small</button>
+                    <button class="filter-btn" data-size="medium">Medium</button>
+                    <button class="filter-btn" data-size="large">Large</button>
+                </div>
+                <button class="clear-filters" onclick="clearFilters()">Clear All</button>
+            </div>
+            <div class="results-count">Showing <span id="resultsCount">0</span> pets</div>
+        </div>
+    </section>
+
+    <!-- Pet Gallery -->
+    <section class="gallery-section">
+        <div class="gallery-container">
+            <div class="gallery-header">
+                <h2>Meet Our Adorable Friends</h2>
+                <p>Find your next family member waiting for their forever home</p>
+            </div>
+            <div class="pet-gallery-grid" id="petGallery">
+                <!-- Pet cards will be dynamically generated here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Pet Detail Modal -->
+    <div class="modal" id="petModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <img id="modalImage" class="modal-image" src="" alt="Pet">
+            <div class="modal-body">
+                <div class="modal-header">
+                    <div>
+                        <h2 id="modalName"></h2>
+                        <p id="modalBreed" style="color: #64748b;"></p>
+                    </div>
+                    <button class="favorite-btn" id="modalFavorite">
+                        <i class="far fa-heart"></i>
+                    </button>
+                </div>
+                <div class="pet-badges" id="modalBadges"></div>
+                <p id="modalDescription" style="line-height: 1.6; margin: 1.5rem 0;"></p>
+                <div class="pet-features" id="modalFeatures"></div>
+                <button class="cta-btn" style="width: 100%; padding: 1rem; font-size: 1.1rem;" onclick="startAdoption()">
+                    Start Adoption Process
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz Modal (Structure retained for future use) -->
+    <div class="modal" id="quizModal">
+        <div class="modal-content quiz-modal">
+            <button class="modal-close" onclick="closeQuiz()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="quiz-header">
+                <h2>Find Your Perfect Pet</h2>
+                <p>Answer a few questions to get personalized recommendations</p>
+            </div>
+            <div class="quiz-progress">
+                <div class="progress-bar"></div>
+                <span>1 of 4</span>
+            </div>
+            <div class="quiz-question active" data-question="1">
+                 <h3>Question 1: What is your preferred living environment?</h3>
+                 <div class="quiz-options">
+                    <button class="quiz-option" onclick="selectQuizAnswer('house')">House with a yard</button>
+                    <button class="quiz-option" onclick="selectQuizAnswer('apartment')">Apartment/Small Flat</button>
+                 </div>
+            </div>
+            <div class="quiz-buttons" style="display:none;">
+                <button id="prevBtn" class="btn-secondary" onclick="previousQuestion()" style="display:none;">Previous</button>
+                <button id="nextBtn" class="btn-primary" onclick="nextQuestion()">Next</button>
+            </div>
+            <div id="quizResults" class="quiz-results" style="display:none;">
+                <!-- Results rendered here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Pet Data (Used for dynamic generation)
+        const pets = [
+            {
+                id: 1,
+                name: "Max",
+                breed: "Golden Retriever",
+                type: "dog",
+                age: "adult",
+                ageText: "3 years",
+                size: "large",
+                gender: "Male",
+                image: "https://images.unsplash.com/photo-1633722715463-d30f4f325e24?w=400&h=300&fit=crop",
+                description: "Max is a friendly and energetic Golden Retriever who loves to play fetch and go on long walks. He's great with kids and other pets!",
+                location: "Happy Paws Shelter, Downtown",
+                features: {
+                    vaccinated: true,
+                    trained: true,
+                    neutered: true,
+                    health: true
+                },
+                activity: "high",
+                living: "house"
+            },
+            {
+                id: 2,
+                name: "Luna",
+                breed: "Siamese Cat",
+                type: "cat",
+                age: "young",
+                ageText: "1 year",
+                size: "small",
+                gender: "Female",
+                image: "https://images.unsplash.com/photo-1513245543132-31f507417b26?w=400&h=300&fit=crop",
+                description: "Luna is a beautiful Siamese cat with striking blue eyes. She's playful, affectionate, and loves to cuddle on the couch.",
+                location: "Whiskers Cat Rescue",
+                features: {
+                    vaccinated: true,
+                    trained: false,
+                    neutered: true,
+                    health: true
+                },
+                activity: "moderate",
+                living: "apartment"
+            },
+            {
+                id: 3,
+                name: "Charlie",
+                breed: "Beagle Mix",
+                type: "dog",
+                age: "adult",
+                ageText: "4 years",
+                size: "medium",
+                gender: "Male",
+                image: "https://images.unsplash.com/photo-1505628346881-b72b27e84530?w=400&h=300&fit=crop",
+                description: "Charlie is a sweet Beagle mix with a gentle temperament. He's perfect for families and loves belly rubs!",
+                location: "Rescue Haven Center",
+                features: {
+                    vaccinated: true,
+                    trained: true,
+                    neutered: true,
+                    health: true
+                },
+                activity: "moderate",
+                living: "house"
+            },
+            {
+                id: 4,
+                name: "Bella",
+                breed: "Persian Cat",
+                type: "cat",
+                age: "adult",
+                ageText: "2 years",
+                size: "small",
+                gender: "Female",
+                image: "https://images.unsplash.com/photo-1518791841217-8f162f1e1131?w=400&h=300&fit=crop",
+                description: "Bella is an elegant Persian cat who enjoys a quiet environment. She's independent but loves attention on her terms.",
+                location: "Feline Friends Sanctuary",
+                features: {
+                    vaccinated: true,
+                    trained: false,
+                    neutered: true,
+                    health: true
+                },
+                activity: "low",
+                living: "apartment"
+            },
+            {
+                id: 5,
+                name: "Rocky",
+                breed: "German Shepherd",
+                type: "dog",
+                age: "adult",
+                ageText: "5 years",
+                size: "large",
+                gender: "Male",
+                image: "https://images.unsplash.com/photo-1568572933382-74d440642117?w=400&h=300&fit=crop",
+                description: "Rocky is a loyal and protective German Shepherd. He's well-trained and would make an excellent family guardian.",
+                location: "K9 Rescue Center",
+                features: {
+                    vaccinated: true,
+                    trained: true,
+                    neutered: true,
+                    health: true
+                },
+                activity: "high",
+                living: "house"
+            },
+            {
+                id: 6,
+                name: "Mittens",
+                breed: "Tabby Cat",
+                type: "cat",
+                age: "young",
+                ageText: "8 months",
+                size: "small",
+                gender: "Female",
+                image: "https://images.unsplash.com/photo-1574158622682-e40e69881006?w=400&h=300&fit=crop",
+                description: "Mittens is a playful tabby kitten full of energy and curiosity. She loves toys and exploring new places!",
+                location: "Cozy Cat Cafe",
+                features: {
+                    vaccinated: true,
+                    trained: false,
+                    neutered: false,
+                    health: true
+                },
+                activity: "high",
+                living: "apartment"
+            },
+            {
+                id: 7,
+                name: "Duke",
+                breed: "Labrador Retriever",
+                type: "dog",
+                age: "senior",
+                ageText: "8 years",
+                size: "large",
+                gender: "Male",
+                image: "https://images.unsplash.com/photo-1611003228941-98852ba62227?w=400&h=300&fit=crop",
+                description: "Duke is a gentle senior dog who loves peaceful walks and afternoon naps. He's perfect for a calm household.",
+                location: "Senior Paws Sanctuary",
+                features: {
+                    vaccinated: true,
+                    trained: true,
+                    neutered: true,
+                    health: true
+                },
+                activity: "low",
+                living: "house"
+            },
+            {
+                id: 8,
+                name: "Whiskers",
+                breed: "Maine Coon",
+                type: "cat",
+                age: "adult",
+                ageText: "3 years",
+                size: "medium",
+                gender: "Male",
+                image: "https://images.unsplash.com/photo-1517849845537-4d257902454a?w=400&h=300&fit=crop",
+                description: "Whiskers is a majestic Maine Coon with a fluffy coat and friendly personality. He gets along well with everyone!",
+                location: "Big Cat Rescue",
+                features: {
+                    vaccinated: true,
+                    trained: false,
+                    neutered: true,
+                    health: true
+                },
+                activity: "moderate",
+                living: "house"
+            },
+            {
+                id: 9,
+                name: "Daisy",
+                breed: "Poodle Mix",
+                type: "dog",
+                age: "young",
+                ageText: "1.5 years",
+                size: "small",
+                gender: "Female",
+                image: "https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?w=400&h=300&fit=crop",
+                description: "Daisy is an adorable poodle mix with hypoallergenic fur. She's smart, playful, and loves learning new tricks!",
+                location: "Small Breeds Haven",
+                features: {
+                    vaccinated: true,
+                    trained: true,
+                    neutered: true,
+                    health: true
+                },
+                activity: "moderate",
+                living: "apartment"
+            },
+            {
+                id: 10,
+                name: "Shadow",
+                breed: "Black Cat",
+                type: "cat",
+                age: "adult",
+                ageText: "4 years",
+                size: "small",
+                gender: "Male",
+                image: "https://images.unsplash.com/photo-1529778873920-4da4926a72c2?w=400&h=300&fit=crop",
+                description: "Shadow is a mysterious black cat with golden eyes. He's quiet, affectionate, and loves windowsill naps.",
+                location: "Black Cat Society",
+                features: {
+                    vaccinated: true,
+                    trained: false,
+                    neutered: true,
+                    health: true
+                },
+                activity: "low",
+                living: "apartment"
+            },
+            {
+                id: 11,
+                name: "Cooper",
+                breed: "Border Collie",
+                type: "dog",
+                age: "adult",
+                ageText: "2 years",
+                size: "medium",
+                gender: "Male",
+                image: "https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=400&h=300&fit=crop",
+                description: "Cooper is an intelligent Border Collie who excels at agility and needs mental stimulation. Perfect for active families!",
+                location: "Working Dog Rescue",
+                features: {
+                    vaccinated: true,
+                    trained: true,
+                    neutered: true,
+                    health: true
+                },
+                activity: "high",
+                living: "house"
+            },
+            {
+                id: 12,
+                name: "Princess",
+                breed: "Ragdoll Cat",
+                type: "cat",
+                age: "young",
+                ageText: "10 months",
+                size: "medium",
+                gender: "Female",
+                image: "https://images.unsplash.com/photo-1543852786-1cf6624b9987?w=400&h=300&fit=crop",
+                description: "Princess is a beautiful Ragdoll with the softest fur. She's gentle, loving, and enjoys being carried around.",
+                location: "Luxury Cat Lounge",
+                features: {
+                    vaccinated: true,
+                    trained: false,
+                    neutered: true,
+                    health: true
+                }
+                ,
+                activity: "low",
+                living: "apartment"
+            }
+        ];
+
+        // State (Using local storage for persistence across sessions)
+        let favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+        let currentModalPet = null;
+        let currentFilters = {
+            type: 'all',
+            age: 'all',
+            size: 'all',
+            search: ''
+        };
+
+        // --- Core Functions ---
+
+        function updateFavoritesCount() {
+            document.querySelector('.favorites-count').textContent = favorites.length;
+            // Also update the modal button if it's currently open
+            if (currentModalPet) {
+                const isFavorited = favorites.includes(currentModalPet.id);
+                const favoriteBtn = document.getElementById('modalFavorite');
+                favoriteBtn.className = isFavorited ? 'favorite-btn active' : 'favorite-btn';
+                favoriteBtn.innerHTML = `<i class="${isFavorited ? 'fas' : 'far'} fa-heart"></i>`;
+            }
+        }
+
+        function toggleFavorite(petId, event) {
+            if (event) event.stopPropagation();
+            const index = favorites.indexOf(petId);
+            const isFavorited = index > -1;
+            
+            if (isFavorited) {
+                favorites.splice(index, 1);
+            } else {
+                favorites.push(petId);
+            }
+            
+            localStorage.setItem('favorites', JSON.stringify(favorites));
+            updateFavoritesCount(); // Update badge count and modal state
+            renderPets(); // Re-render gallery cards to update heart icons
+        }
+
+        function clearFilters() {
+            currentFilters = {
+                type: 'all',
+                age: 'all',
+                size: 'all',
+                search: ''
+            };
+            document.getElementById('searchInput').value = '';
+            
+            // Reset active classes on filter buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('[data-type="all"], [data-age="all"], [data-size="all"]').forEach(btn => btn.classList.add('active'));
+            
+            renderPets();
+        }
+
+        function openPetModal(petId) {
+            const pet = pets.find(p => p.id === petId);
+            if (!pet) return;
+            currentModalPet = pet;
+
+            const modal = document.getElementById('petModal');
+            document.getElementById('modalImage').src = pet.image;
+            document.getElementById('modalImage').alt = pet.name;
+            document.getElementById('modalName').textContent = pet.name;
+            document.getElementById('modalBreed').textContent = pet.breed;
+            document.getElementById('modalDescription').textContent = pet.description;
+            
+            // Badges
+            document.getElementById('modalBadges').innerHTML = `
+                <span class="badge badge-age">${pet.ageText}</span>
+                <span class="badge badge-size">${pet.size}</span>
+                <span class="badge badge-gender">${pet.gender}</span>
+            `;
+
+            // Features
+            document.getElementById('modalFeatures').innerHTML = `
+                <div class="feature-item">
+                    <i class="fas ${pet.features.vaccinated ? 'fa-check-circle' : 'fa-times-circle'}"></i>
+                    <span>Fully Vaccinated</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas ${pet.features.trained ? 'fa-check-circle' : 'fa-times-circle'}"></i>
+                    <span>House Trained</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas ${pet.features.neutered ? 'fa-check-circle' : 'fa-times-circle'}"></i>
+                    <span>Spayed/Neutered</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas ${pet.features.health ? 'fa-check-circle' : 'fa-times-circle'}"></i>
+                    <span>Health Checked</span>
+                </div>
+            `;
+
+            // Favorite button state setup in modal
+            const isFavorited = favorites.includes(petId);
+            const favoriteBtn = document.getElementById('modalFavorite');
+            
+            // Ensure we update the modal button state when opening
+            favoriteBtn.className = isFavorited ? 'favorite-btn active' : 'favorite-btn';
+            favoriteBtn.innerHTML = `<i class="${isFavorited ? 'fas' : 'far'} fa-heart"></i>`;
+            
+            // Set the onclick handler to toggle favorite and re-render the modal button
+            favoriteBtn.onclick = (e) => {
+                toggleFavorite(petId, e);
+                // The toggleFavorite call already updates the modal via updateFavoritesCount() and renderPets(), 
+                // but we update the icon here to be instant for the user experience.
+                const newState = favorites.includes(petId);
+                favoriteBtn.className = newState ? 'favorite-btn active' : 'favorite-btn';
+                favoriteBtn.innerHTML = `<i class="${newState ? 'fas' : 'far'} fa-heart"></i>`;
+            };
+
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('petModal').classList.remove('active');
+            currentModalPet = null;
+        }
+
+        function goToFavorites() {
+            window.location.href = 'favorites.html';
+        }
+        
+        function scrollToPets() {
+            document.getElementById('pets').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // --- Rendering Logic ---
+
+        function renderPets() {
+            const gallery = document.getElementById('petGallery');
+            const filteredPets = pets.filter(pet => {
+                const matchType = currentFilters.type === 'all' || pet.type === currentFilters.type;
+                const matchAge = currentFilters.age === 'all' || pet.age === currentFilters.age;
+                const matchSize = currentFilters.size === 'all' || pet.size === currentFilters.size;
+                const matchSearch = !currentFilters.search || 
+                    pet.name.toLowerCase().includes(currentFilters.search) ||
+                    pet.breed.toLowerCase().includes(currentFilters.search) ||
+                    pet.description.toLowerCase().includes(currentFilters.search);
+
+                return matchType && matchAge && matchSize && matchSearch;
+            });
+
+            document.getElementById('resultsCount').textContent = filteredPets.length;
+
+            gallery.innerHTML = filteredPets.map((pet, index) => {
+                const isFavorited = favorites.includes(pet.id);
+                return `
+                    <div class="pet-card" style="animation-delay: ${index * 0.05}s">
+                        <div class="pet-card-header">
+                            <img src="${pet.image}" alt="${pet.name}" class="pet-image" loading="lazy">
+                            <button class="favorite-btn ${isFavorited ? 'active' : ''}" onclick="toggleFavorite(${pet.id}, event)">
+                                <i class="${isFavorited ? 'fas' : 'far'} fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="pet-info" onclick="openPetModal(${pet.id})">
+                            <div>
+                                <h3 class="pet-name">${pet.name}</h3>
+                                <p class="pet-breed">${pet.breed}</p>
+                            </div>
+                            <div class="pet-badges">
+                                <span class="badge badge-age">${pet.ageText}</span>
+                                <span class="badge badge-size">${pet.size}</span>
+                                <span class="badge badge-gender">${pet.gender}</span>
+                            </div>
+                            <p class="pet-description">${pet.description.substring(0, 100)}...</p>
+                            <div class="pet-actions">
+                                <button class="btn-view">View Details</button>
+                                <button class="btn-adopt" onclick="event.stopPropagation(); startAdoptionFor(${pet.id})">Adopt Me</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function startAdoptionFor(petId) {
+            const pet = pets.find(p => p.id === petId);
+            if (pet) {
+                // Redirect to adoption form with petId parameter
+                window.location.href = `adoption-form.html?petId=${pet.id}`;
+            }
+        }
+
+        function startAdoption() {
+            if (currentModalPet) {
+                // Redirect to adoption form with the currently open modal pet
+                window.location.href = `adoption-form.html?petId=${currentModalPet.id}`;
+            }
+            closeModal();
+        }
+
+        // --- Event Listeners and Initialization ---
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderPets();
+            updateFavoritesCount();
+
+            // Setup filter button listeners
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const groupName = this.parentElement.classList.contains('filter-group') ? this.parentElement : null;
+                    if (groupName) {
+                        // Remove 'active' from all buttons in the same group
+                        groupName.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    }
+                    this.classList.add('active');
+
+                    // Determine filter type based on data attributes
+                    if (this.dataset.type) currentFilters.type = this.dataset.type;
+                    else if (this.dataset.age) currentFilters.age = this.dataset.age;
+                    else if (this.dataset.size) currentFilters.size = this.dataset.size;
+                    
+                    renderPets();
+                });
+            });
+
+            // Setup search listener
+            document.getElementById('searchInput').addEventListener('input', (e) => {
+                currentFilters.search = e.target.value.toLowerCase();
+                renderPets();
+            });
+            
+            // Set initial active state for filters
+            // Note: This relies on the filter buttons having an initial 'active' class set in the HTML
+            // We only need to check the count and re-render based on initial state.
+        });
+
+        // Close modals on outside click
+        document.getElementById('petModal').addEventListener('click', (e) => {
+            if (e.target.id === 'petModal') closeModal();
+        });
+
+    </script>
+</body>
+</html>
