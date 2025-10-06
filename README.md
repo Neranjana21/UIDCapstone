@@ -1,1 +1,1 @@
-# UIDCapstone
+# UID Live project
